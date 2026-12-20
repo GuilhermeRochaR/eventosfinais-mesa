@@ -1,0 +1,18 @@
+{
+  "volume": 0.18,
+  "fade_segundos": 3.0,
+  "reserva": {
+    "perseguicao": "tensao",
+    "viagem": "natureza",
+    "refugio": "calmo",
+    "combate": "perseguicao",
+    "medo": "tensao",
+    "horror": "medo",
+    "tensao": "misterio",
+    "cidade": "calmo",
+    "natureza": "calmo",
+    "triste": "calmo",
+    "sagrado": "calmo",
+    "revelacao": "sagrado"
+  }
+}

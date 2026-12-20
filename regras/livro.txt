@@ -1,0 +1,371 @@
+=== PÁGINA 1 ===
+EVENTOS FINAIS
+Um RPG de fé e resistência no fim dos tempos
+
+Regras da mesa. Texto original desta mesa: os países, as instituições e as pessoas do mundo do jogo são fictícios.
+A mecânica é percentual (1D100), no estilo dos jogos de investigação; a Fé ocupa o lugar que a sanidade ocupa neles.
+
+SOBRE ESTE JOGO
+Os personagens são gente comum (enfermeiras, caminhoneiros, estudantes, professores) que vive os últimos anos da
+história do mundo. Uma grande aliança entre religião e governos impõe aos poucos um dia de descanso obrigatório, e
+quem guarda outro dia por fidelidade passa a ser visto como inimigo da paz. Primeiro vêm a pressão e a zombaria;
+depois o desemprego, a proibição de comprar e vender, a prisão e a fuga; no fim, um decreto de morte e o livramento.
+
+O jogo não é sobre lutar. Os fiéis não andam armados e não atacam para ferir. É sobre escolher, a cada cena, entre o
+conforto e a fidelidade; sobre proteger os outros, discernir o engano, se esconder, fugir, perdoar, permanecer.
+
+O QUE É PRECISO
+- Dados: um D100 (dois dados de dez: dezena e unidade) e os dados comuns (D4, D6, D8, D10, D12, D20).
+  Nesta mesa, o ferramentas/rolar.py rola por você.
+- Uma ficha por jogador (personagens/ficha-modelo.md ou o assistente de criação).
+- Um Narrador: nesta mesa, o Claude.
+
+RESPEITO À FÉ DOS JOGADORES
+O mundo do jogo é inspirado numa leitura das profecias, mas é uma ficção. O Narrador trata a fé com respeito, nunca
+zomba de quem crê nem de quem não crê, e nunca usa o jogo para pressionar um jogador real. Na Sessão Zero, o grupo
+combina os limites (veja a página 10).
+
+=== PÁGINA 2 ===
+O MUNDO DO JOGO
+
+Um futuro próximo, parecido com o nosso: celulares, redes sociais, câmeras, pagamentos digitais. Depois de uma série
+de catástrofes (secas, enchentes, pandemias, uma crise financeira mundial), os governos e as grandes religiões
+concluem que o mundo só terá paz se voltar a "honrar o dia sagrado comum".
+
+INSTITUIÇÕES (todas fictícias)
+Sé Universal — a maior instituição religiosa do mundo, com sede na cidade-estado de Aurélia. Seu líder, o Pontífice
+  Universal, é respeitado por quase todos. Prega união, paz e caridade, e lidera a campanha pelo Dia Comum.
+Federação do Norte — a nação mais poderosa do mundo. Sua constituição garantia a liberdade religiosa; a história conta
+  como essa garantia vai sendo desfeita, lei por lei, "pelo bem de todos".
+Pacto das Nações — a aliança dos governos que adotam as leis inspiradas pela Sé. Começa com poucos países e acaba com
+  quase todos.
+Concordata — o acordo entre a Sé Universal e a Federação do Norte que une religião e Estado. Dá força de lei aos
+  decretos religiosos.
+Movimento da Nova Aurora — um grande movimento espiritualista de paz: curas, sinais no céu, vozes de "parentes que
+  partiram", mensagens de "mestres". Atrai multidões, inclusive de fiéis desatentos.
+República de Vera Cruz — o país lusófono onde a maioria das crônicas começa (cidades sugeridas: Porto Serrano, a
+  capital Alvorada, as serras do Vale do Cedro). O Narrador pode criar outros.
+
+O REMANESCENTE
+Os que guardam os mandamentos e o sábado e esperam o livramento. Não é uma instituição: são famílias, pequenas
+igrejas e grupos de estudo espalhados. Também entre eles há quem desista, quem se esconda e quem se levante.
+
+O GRANDE IMPOSTOR
+No auge da crise, aparece um ser glorioso que diz ser o Salvador que voltou. Cura doentes, fala de amor e paz, e
+declara que o dia de descanso foi mudado para o Dia Comum. É o maior engano da história. As Escrituras e o
+Discernimento são a defesa dos personagens; quem o encontra faz um teste de Fé (página 7).
+
+=== PÁGINA 3 ===
+AS FASES DOS EVENTOS FINAIS
+
+A história avança por fases. A crônica pode começar em qualquer uma e o Narrador anota a atual em estado-atual.md
+(campo Fase). Cada fase muda o que é seguro, o que custa caro e o que os PNJs fazem.
+
+1. SINAIS — Catástrofes, crises, a fé esfriando. Os fiéis ainda vivem normalmente, mas sentem a pressão crescer.
+   Discussões no trabalho, notícias sobre "leis de descanso", grandes reuniões de paz. Tom: inquietação, preparação.
+2. DECRETO DO DIA COMUM — A Federação do Norte aprova a lei do domingo obrigatório; outros países seguem. Trabalhar ou
+   se reunir no dia proibido dá multa, depois demissão. Igrejas oficiais apoiam a lei. A Sacudidura começa: muitos
+   fiéis desistem; outros, que nunca tinham ouvido, se juntam. O Alto Clamor: a mensagem é anunciada com poder.
+3. PEQUENO TEMPO DE ANGÚSTIA — Sem a Marca do Pacto, não se compra nem se vende no sistema oficial. Contas bloqueadas,
+   denúncias, prisões. Os fiéis deixam as cidades em grupos, para sítios e montanhas. Muitos são ajudados por quem não
+   crê. É a fase de mais escolhas difíceis: mentir para proteger alguém? vender tudo? ir ou ficar?
+4. FIM DA GRAÇA — O momento invisível em que cada pessoa já fez a sua escolha. Ninguém no mundo do jogo sabe quando
+   acontece. O Narrador marca em segredo. A partir daí, os PNJs não mudam mais de lado.
+5. PRAGAS — Úlceras, mares e rios de sangue, calor que queima, trevas, seca dos grandes rios. Os fiéis são protegidos
+   das pragas, mas não da fome, do frio, do medo e da perseguição. O mundo culpa os fiéis pelas pragas.
+6. DECRETO DE MORTE — O Pacto marca um dia em que os fiéis podem ser mortos por qualquer um. É a noite mais escura:
+   cercos, fugas, cavernas, orações. Nenhum fiel morre depois deste decreto, mas os personagens não sabem disso.
+7. LIVRAMENTO — Na hora marcada para a execução, o céu se abre. Os fiéis são libertados. Fim da crônica.
+
+COMO A FASE ATUAL MUDA O JOGO
+- Sinais e Decreto: Recursos ainda servem; a polícia é educada; o perigo é social (perder emprego, amigos, família).
+- Pequeno tempo de angústia: Recursos não servem no comércio oficial (só trocas, ajuda, mercado escondido); patrulhas,
+  drones, câmeras; a Informática e a Furtividade ganham importância.
+- Pragas e decreto de morte: o mundo desmorona; testes de Fé mais frequentes; os livramentos são mais visíveis.
+
+=== PÁGINA 4 ===
+CRIAÇÃO DE PERSONAGEM
+
+1. CARACTERÍSTICAS
+Role 3D6×5 para FOR, CON, DES, APA e POD; (2D6+6)×5 para TAM, INT e EDU. Ou distribua 460 pontos (de 15 a 90 cada),
+ou use os valores 40, 50, 50, 50, 60, 60, 70, 80 em qualquer ordem.
+  FOR força · CON saúde e fôlego · TAM tamanho · DES agilidade · APA presença · INT raciocínio · POD força de vontade
+  e espírito · EDU estudo.
+Cada valor também vale pela metade (teste Difícil) e por um quinto (Extremo), arredondando para baixo.
+
+2. IDADE
+15-19: tire 5 pontos de FOR e TAM (divididos) e 5 de EDU; role a Sorte duas vezes e fique com a maior.
+20-39: um teste de melhoria de EDU.
+40-49: dois testes de melhoria de EDU; tire 5 pontos de FOR, CON ou DES; APA -5; MOV -1.
+50-59: três testes de EDU; tire 10; APA -10; MOV -2.
+60-69: quatro testes de EDU; tire 20; APA -15; MOV -3.
+70-79: quatro testes de EDU; tire 40; APA -20; MOV -4.
+80+: quatro testes de EDU; tire 80; APA -25; MOV -5.
+(Teste de melhoria de EDU: role 1D100; se passar da EDU atual, ganha 1D10, até 99.)
+
+3. ATRIBUTOS DERIVADOS
+Pontos de Vida = (CON + TAM) / 10.
+Fé inicial = POD (máximo 99).
+Sorte = 3D6×5.
+Movimento: 8; 7 se DES e FOR forem ambas menores que TAM; 9 se ambas forem maiores. A idade tira.
+Dano Extra e Corpo, pela soma FOR + TAM:
+  2-64: DX -2, Corpo -2 · 65-84: DX -1, Corpo -1 · 85-124: DX 0, Corpo 0 · 125-164: DX +1D4, Corpo 1 ·
+  165-204: DX +1D6, Corpo 2.
+
+4. OCUPAÇÃO
+Escolha uma ocupação (lista na página 5). Ela dá os pontos ocupacionais (em geral EDU×4, ou EDU×2 + outra
+característica×2), as perícias em que eles podem ser gastos e a faixa de Recursos. Os Recursos são comprados com
+pontos ocupacionais, dentro da faixa.
+
+5. INTERESSES PESSOAIS
+INT×2 pontos para gastar em qualquer perícia (menos Recursos). Nenhuma perícia passa de 99 (regra opcional: 75 na criação).
+
+6. ANTECEDENTES
+Descrição pessoal, Ideologia/Crenças, Pessoas significativas, Locais importantes, Pertences queridos e
+Características. Escolha um como conexão-chave: ele ajuda a recuperar Fé, e o Narrador só pode tirá-lo do personagem
+dando antes uma chance de salvá-lo.
+
+7. EQUIPAMENTO
+O que combina com os Recursos. Anote o que importa para a história (celular, carro, kit médico, mochila de fuga).
+
+=== PÁGINA 5 ===
+OCUPAÇÕES
+(pontos ocupacionais · faixa de Recursos · perícias da ocupação; "interpessoal" = uma entre Charme, Lábia,
+Intimidação e Persuasão; "qualquer" = qualquer perícia, como especialidade pessoal)
+
+Advogado — EDU×4 · 30-80 · Contabilidade, Direito, Pesquisa, Psicologia, duas interpessoais, duas quaisquer.
+Agricultor — EDU×2 + DES ou FOR×2 · 9-40 · Arte/Ofício (Trabalhos do Campo), Consertos Mecânicos, Dirigir Automóveis,
+  Mundo Natural, Operar Maquinário Pesado, Rastrear, uma interpessoal, uma qualquer.
+Aposentado — EDU×4 · 9-50 · Arte/Ofício (qualquer), Escrituras, História, Mundo Natural, Psicologia, uma interpessoal,
+  duas quaisquer.
+Assistente Social — EDU×2 + APA ou POD×2 · 9-30 · Direito, Escutar, Primeiros Socorros, Psicologia, duas
+  interpessoais, duas quaisquer.
+Caminhoneiro — EDU×2 + DES ou FOR×2 · 9-30 · Consertos Mecânicos, Dirigir Automóveis, Encontrar, Navegação, Operar
+  Maquinário Pesado, uma interpessoal, duas quaisquer.
+Colportor (vendedor de livros) — EDU×2 + APA ou POD×2 · 0-20 · Escrituras, Escutar, Navegação, Psicologia, duas
+  interpessoais, duas quaisquer.
+Comerciante — EDU×2 + APA×2 · 20-60 · Avaliação, Contabilidade, Psicologia, duas interpessoais, três quaisquer.
+Enfermeiro — EDU×4 · 9-40 · Ciência (Farmácia), Escutar, Medicina, Primeiros Socorros, Psicologia, uma interpessoal,
+  duas quaisquer.
+Engenheiro — EDU×4 · 30-60 · Ciência (Engenharia), Consertos Elétricos, Consertos Mecânicos, Eletrônica, Informática,
+  Operar Maquinário Pesado, duas quaisquer.
+Estudante — EDU×4 · 5-20 · Informática, Língua Nativa, Outra Língua, Pesquisa, uma interpessoal, três quaisquer.
+Jornalista — EDU×4 · 9-40 · Arte/Ofício (Fotografia), História, Informática, Língua Nativa, Pesquisa, Psicologia,
+  uma interpessoal, uma qualquer.
+Mecânico — EDU×2 + DES ou FOR×2 · 9-30 · Consertos Elétricos, Consertos Mecânicos, Dirigir Automóveis, Eletrônica,
+  Operar Maquinário Pesado, uma interpessoal, duas quaisquer.
+Médico — EDU×4 · 30-80 · Ciência (Biologia), Ciência (Farmácia), Medicina, Outra Língua, Primeiros Socorros,
+  Psicologia, duas quaisquer.
+Militar — EDU×2 + DES ou FOR×2 · 20-60 · Esquivar, Furtividade, Lutar (Briga), Navegação, Sobrevivência, uma
+  interpessoal, duas quaisquer.
+Músico — EDU×2 + DES ou POD×2 · 9-30 · Arte/Ofício (Instrumento), Escutar, Psicologia, uma interpessoal, quatro quaisquer.
+Obreiro Bíblico — EDU×2 + APA ou POD×2 · 0-30 · Discernimento, Escrituras, História, Psicologia, duas interpessoais,
+  duas quaisquer.
+Policial — EDU×2 + DES ou FOR×2 · 9-40 · Direito, Dirigir Automóveis, Encontrar, Lutar (Briga), Primeiros Socorros,
+  Psicologia, uma interpessoal, uma qualquer.
+Professor — EDU×4 · 20-60 · História, Língua Nativa, Outra Língua, Pesquisa, Psicologia, três quaisquer.
+Programador — EDU×4 · 20-70 · Consertos Elétricos, Eletrônica, Encontrar, Informática, Pesquisa, uma interpessoal,
+  duas quaisquer.
+Outra ocupação — combine com o Narrador: até oito perícias, uma fórmula de pontos e uma faixa de Recursos.
+
+RECURSOS (padrão de vida)
+0: miséria · 1-9: pobre · 10-49: médio · 50-89: confortável · 90-98: rico · 99: muito rico.
+Nas fases de Sinais e Decreto, servem normalmente. Sem a Marca do Pacto, deixam de servir no comércio oficial: o que
+vale é o que se tem nas mãos, as trocas e a generosidade dos outros. Vender tudo para ajudar os irmãos é comum.
+
+=== PÁGINA 6 ===
+PERÍCIAS (valor-base entre parênteses)
+
+Arremessar (20) — atirar objetos com precisão.
+Arte/Ofício (05) — escolha um: Marcenaria, Costura, Culinária, Canto, Fotografia, Trabalhos do Campo...
+Avaliação (05) — estimar o valor de um objeto; essencial nas trocas.
+Charme (15) — conquistar pela simpatia.
+Chaveiro (01) — abrir fechaduras.
+Ciência (01) — escolha uma: Biologia, Química, Farmácia, Engenharia...
+Consertos Elétricos (10) · Consertos Mecânicos (10) — consertar aparelhos e máquinas.
+Contabilidade (05) — ler contas, achar dinheiro escondido.
+Direito (05) — leis e tribunais; importa quando o Decreto chega aos processos.
+Dirigir Automóveis (20) — dirigir sob pressão.
+Discernimento (05) — perceber enganos: milagres falsos, aparições, mensagens dos "mortos", mentiras bem contadas,
+  manipulação. Um sucesso antes de um teste de Fé diante de um engano diminui a perda (página 7).
+Disfarce (05) — parecer outra pessoa.
+Eletrônica (01) — circuitos, rádios, celulares, rastreadores.
+Encontrar (25) — achar pistas e coisas escondidas.
+Escalar (20) — subir paredes e encostas.
+Escrituras (10) — conhecer o texto sagrado e as profecias: achar a resposta, consolar, explicar o que está
+  acontecendo. Um sucesso ao consolar um irmão em crise devolve 1D4 de Fé a ele (uma vez por dia por pessoa).
+Escutar (20) — ouvir e entender sons.
+Esquivar (metade da DES) — escapar de golpes.
+Furtividade (20) — mover-se sem ser notado.
+História (05) — o passado de lugares e pessoas.
+Informática (05) — computadores, redes, registros digitais, e como sumir deles.
+Intimidação (15) — assustar e coagir.
+Lábia (05) — enganar com conversa rápida. Um fiel que mente pode perder Fé (página 7).
+Língua Nativa (EDU) — a língua materna.
+Outra Língua (01) — escolha uma.
+Lutar (Briga) (25) — corpo a corpo. Para se defender, empurrar, segurar, se soltar.
+Medicina (01) — tratar ferimentos e doenças (+1D3 PV por dia de tratamento).
+Mundo Natural (10) — plantas, animais, o tempo: viver da terra.
+Natação (20) · Navegação (10) · Operar Maquinário Pesado (01) · Saltar (20).
+Persuasão (10) — convencer com argumentos e tempo.
+Pesquisa (20) — achar informação em arquivos, bibliotecas e na internet.
+Primeiros Socorros (30) — +1 PV e estabilizar quem está morrendo.
+Psicologia (10) — ler as pessoas, perceber mentiras.
+Rastrear (10) — seguir rastros.
+Recursos (00) — dinheiro e posição (comprado só com pontos ocupacionais).
+Religiões e Seitas (05) — conhecer as religiões, os movimentos espiritualistas e suas práticas.
+Sobrevivência (10) — escolha um ambiente: mata, montanha, cidade em ruínas...
+Perícias incomuns: Leitura Labial (01), Treinar Animais (05), Mergulho (01).
+
+=== PÁGINA 7 ===
+TESTES
+
+Role 1D100 e tire igual ou menos que o valor. Só role quando houver tensão e o fracasso for interessante.
+O jogador declara o objetivo; o Narrador escolhe a perícia ou característica.
+
+DIFICULDADE
+Regular = o valor · Difícil = metade · Extremo = um quinto (arredonde para baixo).
+Contra uma pessoa, a dificuldade sai da perícia dela que se opõe: menos de 50 = Regular; 50 ou mais = Difícil;
+90 ou mais = Extremo.
+
+NÍVEIS DE SUCESSO
+Crítico (01) > Extremo (um quinto) > Sólido (metade) > Regular (o valor) > Fracasso > Desastre.
+Desastre: 100 sempre; 96-100 se o número necessário for menor que 50. Nem forçar nem Sorte desfazem.
+
+DADOS DE BÔNUS E DE PENALIDADE
+Condições a favor: role uma dezena a mais e fique com a menor. Contra: fique com a maior. Um anula o outro; no
+máximo dois.
+
+TESTE FORÇADO
+Depois de um fracasso, o jogador pode tentar de novo uma última vez, com mais esforço ou risco, dizendo como.
+O Narrador prenuncia o que acontece se falhar. Se falhar, vem uma consequência pior (ser visto, ser preso, perder
+algo, separar o grupo). Não se forçam: Fé, Sorte, combate, testes resistidos.
+
+SORTE
+Teste de Sorte para o acaso. Gastar Sorte: depois de um fracasso, o jogador pode gastar pontos de Sorte para baixar o
+resultado, ponto por ponto (não em Fé, Sorte, dano, testes forçados; não muda Crítico nem Desastre; a perícia não
+ganha marca). No fim de cada sessão, rola a melhoria da Sorte (1D100 maior que a Sorte atual: +1D10).
+
+TESTES ESPECIAIS
+Ideia (INT): quando o grupo empaca, a pista vem de qualquer jeito; o teste decide se vem fácil ou com custo.
+Saber (EDU): um fato geral.
+Resistido: os dois lados rolam; ganha o maior nível de sucesso (empate: quem tiver o maior valor).
+
+=== PÁGINA 8 ===
+FÉ
+
+A Fé é a confiança que segura o personagem quando tudo aperta. Começa igual ao POD. O máximo é 99.
+
+TESTE DE FÉ
+Quando o personagem enfrenta algo que abala a confiança, o Narrador pede um teste de Fé com uma perda
+"sucesso/fracasso" (por exemplo 0/1D4). Role 1D100: igual ou menor que a Fé atual = sucesso, perde o primeiro valor;
+maior = fracasso, perde o segundo. Desastre: perda máxima. Não há dados de bônus ou penalidade nem teste forçado.
+Comando da mesa: rolar.py fe FÉ PERDA --pod POD [--hoje N].
+
+PERDAS DE REFERÊNCIA
+  Zombaria pública por causa da fé ................................ 0/1
+  Perder o emprego por guardar o dia ............................... 0/1D3
+  Um amigo próximo desiste da fé ................................... 1/1D4
+  Ser preso, interrogado, ameaçado ................................. 0/1D4
+  Ser traído por alguém da própria comunidade ...................... 1/1D6
+  A família se volta contra você ................................... 1/1D6
+  Ver um "milagre" do Movimento da Nova Aurora ..................... 0/1D4
+  Ver a aparição de um parente morto ............................... 1/1D6
+  Encontrar o Grande Impostor ...................................... 1D4/1D10+4
+  Mentir ou negar a fé para se salvar .............................. 1/1D6 (sem teste se for para salvar outra vida: 0/1)
+  Ver um irmão ser morto ou levado ................................. 1/1D8
+  Fome, frio e cansaço por dias seguidos ........................... 0/1D3 por dia
+  As pragas caindo à sua volta ..................................... 0/1D4
+  O decreto de morte ............................................... 1/1D6
+Discernimento antes do teste (diante de um engano): sucesso = a perda de fracasso cai à metade; Extremo = o engano é
+percebido e só se perde o valor de sucesso.
+
+ABALO
+Perder 5 ou mais de uma vez: teste de POD. Falhou: abalo temporário por 1D10 horas: o personagem vacila (medo, choro,
+paralisia, vontade de fugir ou de ceder). Durante o abalo, o Narrador pode pedir um teste de Fé (sem perda) antes de
+uma ação corajosa.
+CRISE DE FÉ
+Perder um quinto ou mais da Fé que tinha no começo do dia, somando o dia todo: crise de fé, que dura até ser
+restaurada (veja Recuperar Fé). Em crise, o personagem duvida de tudo; testes de Escrituras e Discernimento ganham
+um dado de penalidade; o Narrador apresenta tentações (a Marca, a comida, a segurança) e o jogador escolhe.
+APOSTASIA
+Fé 0: o personagem desiste. Aceita a Marca, volta para a cidade, às vezes denuncia os antigos irmãos. Passa a ser PNJ.
+É a "morte espiritual" do jogo, e conta como fim do personagem para a regra de um personagem por jogador.
+
+RECUPERAR FÉ
+- Um irmão consola com Escrituras: +1D4 (uma vez por dia por pessoa).
+- Um livramento vivido (algo que só se explica pela proteção): +1D6, ou mais, a critério do Narrador.
+- Proteger a conexão-chave, ou reencontrá-la: +1D6.
+- Um dia inteiro de descanso, oração e estudo em segurança: +1D3. Isso também encerra a crise de fé.
+- Fim de uma etapa da história (um refúgio alcançado, uma fuga bem-sucedida, alguém que decidiu pela fé): +1D6 a +2D6.
+- Perícia que chega a 90+ na fase de desenvolvimento: +2D6.
+
+=== PÁGINA 9 ===
+CONFLITO, FERIMENTOS E FUGA
+
+O CÓDIGO DOS FIÉIS
+Os fiéis não atacam para ferir nem matar. Podem se defender: Esquivar, segurar, empurrar, se soltar, proteger outro com o
+corpo. Um fiel que fere alguém de propósito faz um teste de Fé (1/1D6); matar, mesmo em defesa, 1D4/1D10. O Narrador
+nunca obriga: sempre oferece a saída da fuga, do esconderijo ou da palavra.
+
+RODADA DE CONFLITO
+Age primeiro quem tem a maior DES. Na sua vez: uma ação (correr, esconder-se, falar, Lutar para segurar ou empurrar,
+ajudar alguém). Contra um ataque: Esquivar (escapa sem revidar) ou Lutar (contra-ataca ou segura).
+Dano: o golpe do agressor + Dano Extra. Sucesso Extremo = dano máximo; com lâmina, empala (máximo + mais uma jogada).
+Dano de referência: soco 1D3+DX, cassetete 1D6+DX, faca 1D4+2+DX, bala 1D10 (agressores armados acertam com a sua
+perícia; os personagens não costumam portar armas).
+
+FERIMENTOS
+Lesão Grave: perder metade ou mais dos PV máximos num golpe. Teste de CON para não desmaiar. Com Lesão Grave, 0 PV =
+morrendo: teste de CON por rodada; falhou, morre. Primeiros Socorros estabiliza; Medicina trata.
+Sem Lesão Grave, 0 PV = inconsciente. Cura: 1 PV por dia; com Lesão Grave, um teste de CON por semana (sucesso:
++1D3; Extremo: termina a Lesão Grave).
+
+FUGA E PERSEGUIÇÃO
+Uma fuga é uma sequência de obstáculos. A cada trecho, o grupo escolhe como passar (correr: CON ou Saltar; esconder-se:
+Furtividade; despistar: Dirigir Automóveis, Navegação; enganar a busca: Disfarce, Informática). Três trechos
+vencidos antes de três perdidos = fuga bem-sucedida. Cada trecho perdido custa algo (ser visto, ferido, separado,
+deixar coisas para trás). O MOV decide quem alcança quem numa corrida direta.
+
+PRISÃO E INTERROGATÓRIO
+Quem é preso enfrenta testes resistidos de Psicologia ou Persuasão contra o interrogador, e testes de Fé (0/1D4) a
+cada pressão. Confessar onde os outros estão escondidos custa 1/1D6 de Fé, e o jogador decide se confessa.
+
+FASE DE DESENVOLVIMENTO
+No fim de cada etapa da história: cada perícia marcada rola melhoria (1D100 maior que o valor ou acima de 95: +1D10).
+Comando: rolar.py melhoria VALOR.
+
+=== PÁGINA 10 ===
+CONSELHOS AO NARRADOR
+
+SESSÃO ZERO
+Combine com os jogadores: a cidade, a fase em que a história começa, o que junta os personagens, o tom e os limites.
+Pergunte como tratar a fé dos próprios jogadores (alguns querem um drama espiritual; outros, só uma história de
+resistência). Nunca use o jogo para pressionar crenças reais.
+
+O TOM
+Esperança no meio do aperto. O mundo fica mais escuro; os personagens, mais firmes (ou não). Cada sessão tem pelo
+menos um momento de beleza: uma refeição dividida, um hino baixinho, um desconhecido que ajuda.
+
+ESCOLHAS, NÃO SERMÕES
+O drama nasce das escolhas: mentir para proteger o filho? entregar o endereço para salvar a si? aceitar a Marca por
+um mês só, para comprar remédio? O Narrador apresenta a tentação de forma honesta, com o custo verdadeiro dos dois
+lados, e deixa o jogador decidir. Nunca diga qual é a escolha certa.
+
+LIVRAMENTOS
+O Narrador guarda alguns livramentos em segredo (cronica.md, Segredos do Narrador): uma patrulha que passa sem ver,
+um desconhecido com comida, um caminho que aparece. Use com parcimônia, nunca para anular uma escolha ruim do
+jogador, e nunca como "máquina": o livramento chega quando os personagens fizeram tudo o que podiam.
+
+O ENGANO
+Os enganos (falsos milagres, aparições, o Grande Impostor) são bonitos e convincentes. Descreva-os assim. O
+Discernimento e as Escrituras são a defesa; peça os testes antes do teste de Fé.
+
+PNJS
+Do lado do Pacto há gente boa, convencida de que está salvando o mundo. Entre os fiéis há medrosos, orgulhosos,
+traidores. Indecisos podem mudar de lado até o fim da graça.
+
+ONE-SHOT
+Para uma tarde: uma só fase (o Decreto ou o pequeno tempo de angústia funcionam bem), um objetivo claro (levar uma
+família até o refúgio da serra, tirar um irmão da prisão, descobrir quem está denunciando o grupo), três atos e um
+final de verdade.
