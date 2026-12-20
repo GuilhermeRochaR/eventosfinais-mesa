@@ -117,7 +117,7 @@ Detalhes em `regras/resumo.md`. Em especial, nunca esqueça:
   comércio oficial: só trocas (Avaliação), ajuda e o que se carrega.
 - **Teste de Ideia**: o grupo travou? O jogador de maior INT rola; a saída vem de qualquer jeito, o teste decide o preço.
 - **Fase de desenvolvimento** no fim de cada etapa: `rolar.py melhoria VALOR` para cada perícia marcada (+1D10 se
-  passar do valor ou 96+); 90+ dá 2D6 de Fé; recuperar Sorte a cada sessão (`rolar.py melhoria SORTE`).
+  passar do valor ou 96+); 90+ dá 2D6 de Fé; recuperar Sorte a cada sessão (`rolar.py melhoria N --jogador "Nome" --motivo "Recuperação de Sorte"`, com N = o número da Sorte atual (nunca a palavra SORTE)).
 
 ## O mundo e as fases
 
@@ -293,7 +293,7 @@ interprete pelo sentido; só pergunte se a dúvida mudar o que o personagem faz.
 - **Fim de cena:** atualize `estado-atual.md` (inclusive a **Fase**, se mudou) e, se mudou algo, `npcs.md`, `locais.md`, `pontas-soltas.md`.
 - **Fim de sessão** (quando o jogador disser "vamos parar"/"fim da sessão"):
   1. Escreva `campanha/sessoes/sessao-NN.md`: o que aconteceu, escolhas, consequências pendentes.
-  2. Recuperação de Sorte de cada personagem (`rolar.py melhoria SORTE`). Anote na ficha.
+  2. Recuperação de Sorte de cada personagem (`rolar.py melhoria N --jogador "Nome" --motivo "Recuperação de Sorte"`, com N = o número da Sorte atual (nunca a palavra SORTE)). Anote na ficha.
   3. Atualize `estado-atual.md` com o gancho exato para retomar.
 - **Fim de etapa** (um refúgio alcançado, uma fuga, alguém que decidiu, uma fase que terminou): recuperação de Fé
   (p. 8), a fase de desenvolvimento (perícias marcadas) e anote o que ficou em aberto.
