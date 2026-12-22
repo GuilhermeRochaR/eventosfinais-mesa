@@ -289,12 +289,13 @@ interprete pelo sentido; só pergunte se a dúvida mudar o que o personagem faz.
 
 ## Fim de cena e fim de sessão
 
-- **Lugar ou hora mudaram** (viagem, outra casa, outra cidade, horas que passaram), mesmo no meio da cena: na mesma resposta, rode em segundo plano `py -3.12 ferramentas/cena.py --tempo "sexta-feira, 14 de março, ~18h (pôr do sol)" --local "Porto Serrano, Rua das Acácias" --luz "fim de tarde abafado"` (só os campos que mudaram). É o que aparece no topo da interface; não espere o fim da cena.
+- **Topo da tela: toda narração termina com a marca `[cena: QUANDO ; ONDE ; LUZ]`**, numa linha sozinha, com o momento, o lugar exato (a sala, não só a casa) e a luz em que a resposta termina; repita o que não mudou. Os jogadores não veem a marca: a interface tira do texto e atualiza o topo e o `estado-atual.md`. Sem ela, o topo fica parado no lugar e na hora antigos.
+- **Fora da interface, ou para outro campo da cena:** lugar ou hora mudaram (viagem, outra casa, outra cidade, horas que passaram), mesmo no meio da cena: na mesma resposta, rode em segundo plano `py -3.12 ferramentas/cena.py --tempo "sexta-feira, 14 de março, ~18h (pôr do sol)" --local "Porto Serrano, Rua das Acácias" --luz "fim de tarde abafado"` (só os campos que mudaram). É o que aparece no topo da interface; não espere o fim da cena.
 - **Fim de cena:** atualize `estado-atual.md` (inclusive a **Fase**, se mudou) e, se mudou algo, `npcs.md`, `locais.md`, `pontas-soltas.md`.
 - **Fim de sessão** (quando o jogador disser "vamos parar"/"fim da sessão"):
   1. Escreva `campanha/sessoes/sessao-NN.md`: o que aconteceu, escolhas, consequências pendentes.
   2. Recuperação de Sorte de cada personagem (`rolar.py melhoria N --jogador "Nome" --motivo "Recuperação de Sorte"`, com N = o número da Sorte atual (nunca a palavra SORTE)). Anote na ficha.
-  3. Atualize `estado-atual.md` com o gancho exato para retomar.
+  3. Atualize `estado-atual.md` com o gancho exato para retomar. Ponha também os campos de tempo, `Local` e `Clima e luz` no ponto exato do gancho: são eles que aparecem no topo da tela ao retomar (o texto do gancho não muda o topo).
 - **Fim de etapa** (um refúgio alcançado, uma fuga, alguém que decidiu, uma fase que terminou): recuperação de Fé
   (p. 8), a fase de desenvolvimento (perícias marcadas) e anote o que ficou em aberto.
 
