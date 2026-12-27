@@ -37,3 +37,6 @@ __pycache__/
 /instalador/build/
 /instalador/saida/
 /ferramentas/trilha/estado.json
+
+# ---- Imagens do catálogo (feitas pelo dono no estúdio; ficam só neste PC) ----
+/catalogo/
