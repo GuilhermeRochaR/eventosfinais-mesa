@@ -181,6 +181,113 @@ def testes_dados(rolar, check, secao):
     check(250 < contagem < 560, f"d100 honesto: ~10% de 01-10 em 4000 rolagens ({contagem})")
 
 
+# a árvore: fichas inventadas (as sorteadas no criar-ficha.html entram junto) e o que elas têm de mostrar
+def _upar(ocupacao, san, pericias, maximo=99):
+    c = {"FOR": 50, "CON": 60, "TAM": 55, "DES": 60, "APA": 45, "INT": 75, "POD": 55, "EDU": 70}
+    linhas = "\n".join(f"| {n} | {v} | {v // 2} | {v // 5} |" for n, v in c.items())
+    pers = "\n".join(f"| {n} | {v} | {m} |" for n, v, m in pericias)
+    return (f"# Ficha — Teste Longo\n\n- Jogador: Bia              - Crônica: Névoa\n- Ocupação: {ocupacao}             - Era: Anos 1920\n\n"
+            f"## Características (metade e um quinto)\n| Característica | Valor | Metade | Quinto |\n|---|---|---|---|\n{linhas}\n\n"
+            f"## Atributos\n- Pontos de Vida máx.: 11   atual: 9\n- Lesão grave: não   - Morrendo: não   - Inconsciente: não\n- Fé inicial: 55   máx.: {maximo}   atual: {san}\n"
+            f"- Sorte: 45\n- Movimento: 8   - Dano Extra: 0   - Corpo: 0\n\n## Perícias (valor-base entre parênteses)\n| Perícia | % | ✓ |\n|---|---|---|\n{pers}\n\n"
+            "## Combate\n| Arma | Perícia | Dano | Alcance | Ataques | Munição | Defeito |\n|---|---|---|---|---|---|---|\n| Desarmado | Lutar (Briga) | 1D3+DX | toque | 1 | — | — |\n\n"
+            "## Antecedentes\n- Traços: teimoso, Encontrar 25, atual: 3\n\n## Notas\n| Encontrar (25) | 60 | x |\nFé atual: 12 citada aqui não é a ficha.\n")
+
+
+FICHAS_UPAR = [
+    (_upar("Professora de Filosofia", 50, [("Encontrar (25)", 55, "x"), ("Escutar (20)", 20, "x"), ("Ciência (Química) (01)", 41, "✓"), ("Ciência (Biologia) (01)", 1, ""), ("História (05)", 88, "x"),
+                                           ("Esquivar (metade da DES)", 30, "x"), ("Língua Nativa (EDU)", 97, "[x]"), ("Recursos (00)", 40, "x"), ("Lutar (Briga) (25)", 25, " ")]), []),
+    (_upar("Médico", 88, [("Medicina (01)", 89, "x"), ("Primeiros Socorros (30)", 104, "x"), ("Psicologia (10)", 85, "x"), ("Observar pássaros", 12, "x"), ("Recursos (00)", 60, "—")], 90), []),
+    (_upar("Domadora de leões", 0, [("Treinar Animais (05)", 60, "x"), ("Saltar (20)", 20, "")]), [])]
+CRIADAS_UPAR = 12
+SORTEIA = True                          # os dados rolam no servidor: a tela não sabe o valor antes
+
+PEDIDO_UPAR = {"md": FICHAS_UPAR[0][0].replace("Teste Longo", "Teste Upar").replace("Jogador: Bia", "Jogador:"), "pedido": {"escolhas": [{"k": "p|Encontrar"}, {"k": "todas"}]},
+               "espera": ["| Escutar (20) |", "| Ciência (Biologia) (01) | 1 |  |", "| Recursos (00) | 40 | x |", "| Encontrar (25) | 60 | x |", "Encontrar 25, atual: 3"]}
+
+
+def dar_recurso(md, rnd):
+    """Marca perícias ao acaso, como quem jogou mais um etapa."""
+    import re
+    a = md.index("## Perícias")
+    b = md.index("\n## ", a)
+    return md[:a] + re.sub(r"^(\| (?!Perícia|-)[^|]+\| *\d+ *\|)[^|\n]*\|", lambda m: m.group(1) + (" x |" if rnd.random() < .3 else "  |"), md[a:b], flags=re.M) + md[b:]
+
+
+def conferir_upado(md, sistema):
+    f, p = sistema.ler_ficha(md), []
+    if any(not 0 <= x["valor"] <= 130 for x in f["pericias"]) or f["san"]["atual"] > max(f["san"]["max"], 0):
+        p.append(f"valores fora do possível {f['san']}")
+    if "Teste Longo" in md and ("| Encontrar (25) | 60 | x |\nFé atual: 12 citada" not in md or "atual: 9\n" not in md or "Encontrar 25, atual: 3" not in md):
+        p.append("mexeu onde não devia")
+    return p
+
+
+def conferir_upar(sistema, dados, check):
+    """A fase de desenvolvimento (p. 9), dado por dado."""
+    import json
+    import pathlib
+    import re
+    import subprocess
+    import shutil
+
+    class Dados:
+        def __init__(self, *v):
+            self.v = list(v)
+
+        def randint(self, a, b):
+            x = self.v.pop(0)
+            assert a <= x <= b, (a, x, b)
+            return x
+    honestos = sistema._dados
+
+    def rolar(ficha, ks, *d, feitos=()):
+        sistema._dados = Dados(*d) if d else honestos
+        try:
+            novo, resumo, fez = sistema.evoluir(FICHAS_UPAR[ficha][0] if isinstance(ficha, int) else ficha, [{"k": k} for k in ks], {}, {"mestres": [], "feitos": {x: 1 for x in feitos}, "dados": dados})
+            f = sistema.ler_ficha(novo)
+            return {x["nome"]: x["valor"] for x in f["pericias"]}, f, novo, resumo, fez
+        except ValueError as e:
+            return str(e), None, "", [], []
+        finally:
+            sistema._dados = honestos
+    v, f, novo, resumo, fez = rolar(0, ["p|Encontrar"], 56, 7)
+    check(v["Encontrar"] == 62 and "| Encontrar (25) | 62 |   |" in novo.replace("|  |", "|   |").replace("| |", "|   |") and fez == ["p|Encontrar"], "tirou mais que o valor: +1D10 e a marca sai", resumo)
+    v, f, novo, resumo, _ = rolar(0, ["p|Encontrar"], 55)
+    check(v["Encontrar"] == 55 and not [x for x in f["pericias"] if x["nome"] == "Encontrar"][0]["marcada"], "igual ao valor: não sobe, e a marca sai do mesmo jeito", resumo)
+    v, f, _, resumo, _ = rolar(0, ["p|Língua Nativa"], 96, 4)
+    check(v["Língua Nativa"] == 101, "acima de 95 sempre sobe, mesmo com 97%", resumo)
+    v, f, _, resumo, _ = rolar(0, ["p|História"], 89, 2, 6, 5)
+    check(v["História"] == 90 and f["san"]["atual"] == 61, "chegou a 90%: +2D6 de Fé", resumo)
+    v, f, _, resumo, _ = rolar(1, ["p|Medicina"], 90, 10, 6, 6)
+    check(f["san"]["atual"] == 90, "a Fé não passa do máximo", resumo)
+    v, f, _, resumo, _ = rolar(1, ["p|Primeiros Socorros"], 100, 3)
+    check(v["Primeiros Socorros"] == 107 and f["san"]["atual"] == 88, "quem já tinha 90% não ganha Fé de novo", resumo)
+    v, f, novo, resumo, fez = rolar(0, ["todas"])
+    check(len(resumo) >= 6 and len(fez) == 6 and not any(x["marcada"] for x in f["pericias"] if x["nome"] != "Recursos") and v["Recursos"] == 40, "todas de uma vez, menos Recursos, que nunca rola", resumo)
+    check(all(isinstance(rolar(*x)[0], str) for x in ((0, ["p|Recursos"]), (0, ["p|Lutar (Briga)"]), (0, ["p|Encontrar", "p|Encontrar"]), (0, ["todas", "todas"]), (0, ["todas", "p|Encontrar"]), (0, ["p|Voar"]), (0, ["p|encontrar"]), (2, ["p|Saltar"]), (0, []))),
+          "sem marca, repetida, inventada ou nenhuma: recusada")
+    check("nesta fase" in str(rolar(0, ["p|Encontrar"], feitos=["p|Encontrar"])[0]), "uma vez por fase, mesmo marcada de novo")
+    sobe = [rolar(0, ["p|Encontrar"])[0]["Encontrar"] - 55 for _ in range(1500)]
+    check(set(sobe) == set(range(11)) and .39 < sum(x > 0 for x in sobe) / 1500 < .51, "dados honestos: 55% sobe umas 45 vezes em 100", sum(x > 0 for x in sobe) / 1500)
+    node = shutil.which("node")
+    html = (pathlib.Path(__file__).resolve().parent.parent / "ferramentas" / "criar-ficha.html").read_text(encoding="utf-8")
+    js = html[html.index("const CARACS="):html.index("const FORMULAS=")] + ";console.log(JSON.stringify({OCUP,PER0,PDICA}))"
+    d = json.loads(subprocess.run([node, "-e", js], capture_output=True, text=True, encoding="utf-8").stdout)
+    ruins = [o["id"] for o in d["OCUP"] if o["id"] != "outra" and not any(o["id"] == x["id"] and o["sk"] == x["sk"] and o["nc"] == x["nc"] and o["f"] == x["f"] for x in dados["ocup"])]
+    check(not ruins and d["PER0"] == dados["inicial"] and all(dados["pericias"][k] == t for k, t in d["PDICA"].items()), "a criação de ficha e a árvore têm as mesmas ocupações e perícias", ruins)
+    check(re.search(r"evoluir\.py abrir", (pathlib.Path(__file__).resolve().parent.parent / "CLAUDE.md").read_text(encoding="utf-8")), "o Narrador sabe abrir a fase")
+
+
+FICHAS_EVOLUCAO = [x[0] for x in FICHAS_UPAR]
+
+
+def conferir_evolucao(d, check):
+    por = {n["nome"]: n for g in d[0]["ramos"] for r in g["ramos"] for n in r["nos"]}
+    check([x["eu"]["item"] for x in d[:3]] == ["professor", "medico", ""], "a ocupação sai da ficha, também no feminino", [x["eu"]["item"] for x in d])
+    check(por["Encontrar"]["estado"] == "pode" and por["Lutar (Briga)"]["estado"] == "falta" and por["Recursos"]["estado"] == "outro" and por["Rolar todas"]["rotulo"] == "6 marcadas", "o que está marcado, no inicial e o que nunca rola")
+
+
 # "- Situação: ..." que o Narrador escreve na ficha: as primeiras encerram o personagem, as outras não
 SITUACOES_FIM = ["morto (sessão 3, na fuga pela serra)", "apostasia (sessão 5, aceitou a Marca)",
                  "apóstata, entregou os irmãos", "abandonou a fé (sessão 8)"]

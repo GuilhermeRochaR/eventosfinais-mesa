@@ -49,7 +49,7 @@ só para todas as mesas. Cada amigo entra pelo navegador, no PC ou no celular, s
 | `regras/regras-da-casa.md` | Improvisos e decisões já tomadas |
 | `personagens/` | As fichas (`ficha-modelo.md` é o modelo) |
 | `campanha/` | A campanha atual (criada ao começar a primeira história) |
-| `ferramentas/` | A interface, os dados (`rolar.py`), a trilha e o resto do motor |
+| `ferramentas/` | A interface, os dados (`rolar.py`), a trilha, a aba EVOLUÇÃO (`evolucao.js` e `evoluir.py`: árvore, catálogo e upar), a busca no que já foi jogado (`lembrar.py`) e o resto do motor |
 
 O motor é o mesmo das outras mesas (`sincronizar_motor.py` na pasta RPG). O que é próprio de Eventos Finais fica em
 `ferramentas/sistema.py`, `sistema.js`, `sistema.css`, `glossario.js`, `rolar.py`, `criar-ficha.html`,

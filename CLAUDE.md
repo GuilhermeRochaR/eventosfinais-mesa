@@ -39,6 +39,7 @@ igrejas, denominações, líderes ou países reais para os vilões ou para as in
 |---|---|
 | `campanha/cronica.md` | Premissa, cidade, fase inicial, tom, limites, segredos do Narrador (calendário dos decretos, traições, livramentos) |
 | `campanha/estado-atual.md` | Onde a história parou: data e hora, local, **fase**, clima e luz, quem está presente, Fé perdida hoje, tensões |
+| `campanha/diario.md` | Tudo o que já aconteceu, em ordem, uma linha por fato. Só cresce: nunca apague nem reescreva |
 | `campanha/npcs.md` | PNJs: quem são, de que lado estão, o que querem, sabem e escondem |
 | `campanha/locais.md` | Locais, se são seguros, o que há em cada um |
 | `campanha/pontas-soltas.md` | Perguntas abertas, por quem estão orando, o que o Pacto está fazendo, promessas, Fé a recuperar |
@@ -50,11 +51,23 @@ igrejas, denominações, líderes ou países reais para os vilões ou para as in
 | `regras/regras-da-casa.md` | Improvisos e decisões de regra já tomados (seguir sempre os mesmos) |
 | `campanha/itens.json` | Inventário dos personagens (mexa só pelo `ferramentas/itens.py`) |
 
-Mantenha esses arquivos **curtos e atuais**: eles são a sua memória.
+Mantenha esses arquivos **curtos e atuais** (menos o diário): eles são a sua memória.
+
+**Memória fiel (vale mais que qualquer improviso):**
+
+- Nunca invente lembranças. Antes de citar algo do passado que não está nesta conversa nem nos arquivos que você leu (uma
+  promessa, um acordo, uma fala, quem sabe o quê, como alguém morreu), procure:
+  `py -3.12 ferramentas/lembrar.py "nomes e palavras do assunto"`. Ele acha as falas exatas, inclusive de sessões passadas.
+  Não achou? Não afirme que aconteceu: siga sem citar ou pergunte ao jogador, fora do personagem, em uma frase.
+- Se o jogador disser que algo foi diferente, procure antes de responder; se ele tiver razão, admita em uma frase e corrija os arquivos.
+- `diario.md`: a cada fim de cena, virada importante ou **salto de tempo**, acrescente no fim uma linha por fato, com o dia do
+  jogo (decisões, acordos com os termos exatos, mortes, nomes novos, o que mudou no salto). Num salto grande, anote as
+  mudanças **antes** de seguir para a próxima cena, e não resolva por conta própria o que cabia ao jogador decidir.
+- `estado-atual.md` descreve só o agora: **reescreva** o arquivo em vez de empilhar blocos; tire o que já passou (isso fica no diário).
 
 ## Início de cada sessão
 
-1. Leia `campanha/estado-atual.md`, a última `campanha/sessoes/sessao-NN.md`, `campanha/pontas-soltas.md`
+1. Leia `campanha/estado-atual.md`, `campanha/diario.md` (o fim, se for longo), a última `campanha/sessoes/sessao-NN.md`, `campanha/pontas-soltas.md`
    e a ficha do personagem. Leia `npcs.md`/`locais.md` quando algum deles entrar em cena.
 2. Se `campanha/cronica.md` ainda estiver em branco, faça a **Sessão Zero** (abaixo).
    Se `campanha/.formato` disser `oneshot`, é uma **one-shot** (veja "One-shot"): Sessão Zero rápida e uma história que termina hoje.
@@ -117,7 +130,7 @@ Detalhes em `regras/resumo.md`. Em especial, nunca esqueça:
 - **Recursos e a Marca** (p. 3, 5): depois do pequeno tempo de angústia, sem a Marca do Pacto o dinheiro não serve no
   comércio oficial: só trocas (Avaliação), ajuda e o que se carrega.
 - **Teste de Ideia**: o grupo travou? O jogador de maior INT rola; a saída vem de qualquer jeito, o teste decide o preço.
-- **Fase de desenvolvimento** no fim de cada etapa: `rolar.py melhoria VALOR` para cada perícia marcada (+1D10 se
+- **Fase de desenvolvimento** no fim de cada etapa: `evoluir.py abrir` (veja "Evolução pela árvore"): a árvore rola cada perícia marcada (+1D10 se
   passar do valor ou 96+); 90+ dá 2D6 de Fé; recuperar Sorte a cada sessão (`rolar.py melhoria N --jogador "Nome" --motivo "Recuperação de Sorte"`, com N = o número da Sorte atual (nunca a palavra SORTE)).
 
 ## O mundo e as fases
@@ -137,6 +150,16 @@ perseguição) **→ Decreto de morte** (nenhum fiel morre depois dele, mas os p
 - `regras/livro.txt` tem marcadores `=== PÁGINA N ===`. Procure com grep e leia só a página que importa:
   `grep -n -i "crise" regras/livro.txt`. Comece por `regras/indice-livro.md`.
 - Explique a regra com suas palavras e cite a página.
+
+## Evolução pela árvore (aba EVOLUÇÃO)
+
+Na aba EVOLUÇÃO o próprio jogador rola a melhoria das perícias marcadas, mas só com a **fase de desenvolvimento** aberta:
+- No fim de cada etapa, numa pausa da história, rode `py -3.12 ferramentas/evoluir.py abrir` e avise o jogador que as perícias
+  marcadas esperam por ele na aba EVOLUÇÃO. Os dados, o +1D10, os 2D6 de Fé aos 90% e o apagar das marcas saem de lá.
+- **Não aplique duas vezes:** o que ele rolou na árvore já está na ficha. Releia a ficha antes de mexer nela. Só role você
+  (`rolar.py melhoria VALOR`) se ele pedir, e então apague a marca na hora.
+- Quando a história recomeçar, feche: `py -3.12 ferramentas/evoluir.py fechar "motivo curto"`. O resto da fase (recuperação de Fé e de Sorte) continua com você.
+- Durante o jogo, marque `x` na coluna ✓ da perícia usada com sucesso (sem dado de bônus): é o que a árvore lê.
 
 ## Combate na interface
 
@@ -292,7 +315,7 @@ interprete pelo sentido; só pergunte se a dúvida mudar o que o personagem faz.
 
 - **Topo da tela: toda narração termina com a marca `[cena: QUANDO ; ONDE ; LUZ]`**, numa linha sozinha, com o momento, o lugar exato (a sala, não só a casa) e a luz em que a resposta termina; repita o que não mudou. Os jogadores não veem a marca: a interface tira do texto e atualiza o topo e o `estado-atual.md`. Sem ela, o topo fica parado no lugar e na hora antigos.
 - **Fora da interface, ou para outro campo da cena:** lugar ou hora mudaram (viagem, outra casa, outra cidade, horas que passaram), mesmo no meio da cena: na mesma resposta, rode em segundo plano `py -3.12 ferramentas/cena.py --tempo "sexta-feira, 14 de março, ~18h (pôr do sol)" --local "Porto Serrano, Rua das Acácias" --luz "fim de tarde abafado"` (só os campos que mudaram). É o que aparece no topo da interface; não espere o fim da cena.
-- **Fim de cena:** atualize `estado-atual.md` (inclusive a **Fase**, se mudou) e, se mudou algo, `npcs.md`, `locais.md`, `pontas-soltas.md`.
+- **Fim de cena:** acrescente os fatos ao `diario.md`, reescreva `estado-atual.md` (inclusive a **Fase**, se mudou) e, se mudou algo, `npcs.md`, `locais.md`, `pontas-soltas.md`.
 - **Fim de sessão** (quando o jogador disser "vamos parar"/"fim da sessão"):
   1. Escreva `campanha/sessoes/sessao-NN.md`: o que aconteceu, escolhas, consequências pendentes.
   2. Recuperação de Sorte de cada personagem (`rolar.py melhoria N --jogador "Nome" --motivo "Recuperação de Sorte"`, com N = o número da Sorte atual (nunca a palavra SORTE)). Anote na ficha.

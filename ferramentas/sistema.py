@@ -13,7 +13,13 @@ Tudo o que muda de um jogo para outro fica em poucos arquivos:
   ferramentas/criar-ficha.html, personagens/ficha-modelo.md, regras/, modelos/, CLAUDE.md, testes/sistema_teste.py
 O resto é igual em todas as mesas (veja sincronizar_motor.py na pasta RPG).
 """
+import pathlib
+import random
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import ficha_md  # noqa: E402  mudanças pequenas e exatas na ficha
 
 ID = "eventosfinais"
 NOME = "Eventos Finais"
@@ -316,3 +322,88 @@ def estado_ferimento(ficha):
     if louco and not re.match(r"(nenhum|nenhuma|não|nao|-|—)$", louco, re.I):
         estado += " · abalado"
     return estado
+
+
+# ================================================================ upar pela árvore (aba EVOLUÇÃO)
+# A fase de desenvolvimento (p. 9): só quando o Narrador abre (evoluir.py abrir). As mesmas regras de evolucao.js,
+# conferidas de novo aqui: é este lado que rola os dados e muda a ficha.
+
+EVOLUIR_MODO = "fase"
+EVOLUIR_ESPERA = "As perícias marcadas são roladas na fase de desenvolvimento, que o Narrador abre no fim de cada etapa."
+EVOLUIR_SECOES = ("Atributos", "Perícias")
+NUNCA_MARCA = ("Recursos",)
+_dados = random.SystemRandom()
+
+
+def _linhas_pericias(md):
+    """[(começo, fim, células)] das perícias da ficha."""
+    a, b = ficha_md.secao(md, "Perícias")
+    out, onde = [], a
+    for l in md[a:b].split("\n"):
+        if l.strip().startswith("|") and not re.fullmatch(r"[|:\- \t\r]+", l) and l.count("|") >= 4:
+            out.append((onde, onde + len(l), l.split("|")))
+        onde += len(l) + 1
+    return out[1:]
+
+
+def evoluir(md, escolhas, extras, ctx):
+    """Rola a melhoria das perícias marcadas (uma a uma ou "todas"). Devolve (ficha nova, resumo, feitos)."""
+    f = ler_ficha(md)
+    if extras:
+        raise ValueError("Não há nada a escolher além das perícias.")
+    nomes = [p["nome"] for p in f["pericias"]]
+    marcadas = [p["nome"] for p in f["pericias"] if p["marcada"] and not p["sem_marca"]
+                and re.sub(r"\s*\(.*$", "", p["nome"]) not in NUNCA_MARCA and "p|" + p["nome"] not in ctx["feitos"]]
+    if not f["pericias"]:
+        raise ValueError("A ficha está sem a tabela de Perícias.")
+    pedidas = []
+    for e in escolhas:
+        k = e.get("k")
+        if not isinstance(k, str):
+            raise ValueError("Escolha desconhecida.")
+        if k == "todas":
+            novas = [n for n in marcadas if n not in pedidas]
+            if not novas:
+                raise ValueError("Não há perícia marcada para rolar.")
+        elif k.startswith("p|") and k[2:] in nomes:
+            n = k[2:]
+            if n in pedidas or nomes.count(n) > 1:
+                raise ValueError(f"{n} aparece duas vezes: cada perícia rola uma vez só.")
+            if n not in marcadas:
+                raise ValueError(f"{n} já foi rolada nesta fase." if k in ctx["feitos"] else f"{n} não está marcada: use-a com sucesso em jogo.")
+            novas = [n]
+        else:
+            raise ValueError("Escolha desconhecida.")
+        if any(nomes.count(n) > 1 for n in novas):
+            raise ValueError("Há uma perícia repetida na ficha: peça ao Narrador para arrumar.")
+        pedidas += novas
+    if not pedidas:
+        raise ValueError("Escolha ao menos uma perícia.")
+
+    resumo, mestria = [], 0
+    for n in pedidas:
+        valor = f["pericias"][nomes.index(n)]["valor"]
+        achadas = [x for x in _linhas_pericias(md) if ler_pericias("| a | b | c |\n" + "|".join(x[2]), f["caracteristicas"])[0]["nome"] == n]
+        if len(achadas) != 1:
+            ficha_md.recusar(f"a perícia {n}")
+        a, b, c = achadas[0]
+        d100, novo = _dados.randint(1, 100), valor
+        if d100 > valor or d100 > 95:
+            novo += _dados.randint(1, 10)
+            resumo.append(f"{n}: tirou {d100} contra {valor}, subiu {novo - valor} ({valor}% → {novo}%)")
+            mestria += valor < 90 <= novo
+        else:
+            resumo.append(f"{n}: tirou {d100} contra {valor}, ficou em {valor}%")
+        c[2] = re.sub(r"\d+", str(novo), c[2], count=1)
+        c[3] = " "
+        md = md[:a] + "|".join(c) + md[b:]
+    for _ in range(mestria):                     # chegou a 90% ou mais: 2D6 de Fé
+        s = ler_ficha(md)["san"]
+        ganho = _dados.randint(1, 6) + _dados.randint(1, 6)
+        if not s:
+            resumo.append(f"Uma perícia chegou a 90%: +{ganho} de Fé (anote com o Narrador)")
+            continue
+        novo = max(s["atual"], min(s["max"], s["atual"] + ganho))
+        md = ficha_md.trocar(md, ficha_md.secao(md, "Atributos"), r"^-[^\n]*?F[ée][^\n]*?atual\s*:?\s*(\d+)", novo, "a Fé")
+        resumo.append(f"Uma perícia chegou a 90%: +{novo - s['atual']} de Fé (agora {novo})")
+    return md, resumo, ["p|" + n for n in pedidas]

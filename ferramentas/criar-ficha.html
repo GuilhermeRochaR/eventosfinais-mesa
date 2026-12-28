@@ -46,6 +46,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--verde2);outline-
 .card b{font-family:"Cormorant SC",serif;font-weight:400;font-size:21px;display:block;line-height:1.1}
 .card span{color:var(--mut);font-size:15px;display:block}
 .card .big{color:var(--ouro);margin-top:4px}
+.card img{width:calc(100% + 28px);margin:-12px -14px 10px;aspect-ratio:4/3;object-fit:cover;object-position:50% 12%;border-radius:9px 9px 0 0;display:block}
+.detail.com-img{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:18px;align-items:start}
+.detail.com-img>div{min-width:0}
+.detail.com-img img{width:100%;border-radius:10px;display:block}
+@media(max-width:560px){.cards:has(img){grid-template-columns:repeat(2,minmax(0,1fr))}.detail.com-img{grid-template-columns:1fr}.detail.com-img img{aspect-ratio:4/5;object-fit:cover;object-position:top}}
 .card.on{border-color:var(--verde2);box-shadow:inset 0 0 0 1px var(--verde2);background:#13231e}
 .card.dim{opacity:.45;cursor:not-allowed}
 .detail{margin-top:16px;padding:16px;border-left:3px solid var(--verde2);background:#070a09;border-radius:0 10px 10px 0}
@@ -348,6 +353,10 @@ function achar(label,criar=true){
  return p?.id;
 }
 const ocup=()=>OCUP.find(o=>o.id===S.ocup);
+/* as ilustrações do catálogo (geradas pelo dono da mesa), quando existem */
+let IMG={};
+const mini=id=>IMG[id]?`<img src="${esc(IMG[id].mini)}" alt="" loading="lazy">`:'';
+const mostrar=id=>{if(!IMG[id])return;const d=document.querySelector('.detail');if(d)d.scrollIntoView({block:d.offsetHeight>innerHeight*.8?'start':'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const NC_ID='Recursos';
 function ncFaixa(){const o=ocup();if(!o)return[0,99];return o.id==='outra'?S.outra.nc.map(Number):o.nc}
 function formula(){const o=ocup();if(!o)return null;return o.id==='outra'?FORMULAS[S.outra.f]||FORMULAS[0]:o.f}
@@ -520,9 +529,9 @@ function tela(){
   h+=cabeca('Ocupação','O que o personagem faz da vida: define as perícias em que ele é bom, os pontos para elas e quanto dinheiro tem (Recursos).',4);
   h+='<div class="cards">';
   for(const x of OCUP){const dim=x.tag==='Moderna'&&S.era!=='moderna';const f=x.f;
-   h+=`<button class="card ${S.ocup===x.id?'on':''} ${dim?'dim':''}" data-ocup="${x.id}" ${dim?'disabled':''}><b>${esc(x.n)}</b><span>${x.tag?x.tag+' · ':''}NC ${x.nc[0]}-${x.nc[1]}</span><span class="big">${x.id==='outra'?'até 8 perícias':`EDU×${f[0]}${f[1]?' + '+f[1].join('/')+'×2':''}`}</span></button>`}
+   h+=`<button class="card ${S.ocup===x.id?'on':''} ${dim?'dim':''}" data-ocup="${x.id}" ${dim?'disabled':''}>${mini(x.id)}<b>${esc(x.n)}</b><span>${x.tag?x.tag+' · ':''}Recursos ${x.nc[0]}-${x.nc[1]}</span><span class="big">${x.id==='outra'?'até 8 perícias':`EDU×${f[0]}${f[1]?' + '+f[1].join('/')+'×2':''}`}</span></button>`}
   h+='</div>';
-  if(o){h+=`<div class="detail"><h3 style="margin-top:0">${esc(o.n)}</h3>`;
+  if(o){h+=`<div class="detail${IMG[o.id]?' com-img':''}">${IMG[o.id]?`<img src="${esc(IMG[o.id].img)}" alt="Ilustração: ${esc(o.n)}">`:''}<div><h3 style="margin-top:0">${esc(o.n)}</h3>`;
    if(o.nota)h+=`<p class="ref">${esc(o.nota)}</p>`;
    if(o.id==='outra'){h+=`<label for="f-on">Nome da ocupação</label><input id="f-on" type="text" data-outra="nome" value="${esc(S.outra.nome)}">
     <label>Pontos ocupacionais</label><div class="seg">${FORMULAS.map((f,k)=>`<button class="${+S.outra.f===k?'on':''}" data-outraf="${k}">EDU×${f[0]}${f[1]?' + '+f[1].join('/')+'×2':''}</button>`).join('')}</div>
@@ -540,7 +549,7 @@ function tela(){
     for(let q=0;q<n;q++){const cur=sel[q]||'';
      h+=`<div class="row"><span>Outra perícia ${n>1?q+1:''}</span><select data-qq="${k}|${q}"><option value="">escolha…</option>${S.per.filter(p=>!ja.has(p.id)||p.id===cur).map(p=>`<option value="${esc(p.id)}" ${p.id===cur?'selected':''}>${esc(rot(p))}</option>`).join('')}${EXTRAS.filter(([n,e])=>!S.per.some(p=>p.n===n&&p.e===e)).map(([n,e])=>`<option value="+${esc(e?n+' ('+e+')':n)}">${esc(e?n+' ('+e+')':n)} (nova)</option>`).join('')}</select></div>`}
    });
-   h+='</div>';
+   h+='</div></div>';
   }
  }
  if(i===5){
@@ -828,7 +837,7 @@ document.addEventListener('click',e=>{
  else if(dd.sorte2){S.sorte2=dados(3,6);render()}
  else if(dd.red){const [c,dl]=dd.red.split('|');const f=fx(),tot=sum(f.de.map(x=>S.red[x]||0));let n=+dl;if(n>0)n=Math.min(n,f.red-tot,baseC(c)-(S.red[c]||0)-1);S.red[c]=Math.max(0,(S.red[c]||0)+n);render()}
  else if(dd.edu){const f=fx();while(S.eduR.length<f.edu)S.eduR.push({r:d(100),d:d(10)});render()}
- else if(dd.ocup){if(S.ocup!==dd.ocup){S.ocup=dd.ocup;S.esc={};S.alt='';garantirOcup();limpaOcup()}render()}
+ else if(dd.ocup){if(S.ocup!==dd.ocup){S.ocup=dd.ocup;S.esc={};S.alt='';garantirOcup();limpaOcup()}render();mostrar(dd.ocup)}
  else if(dd.alt){S.alt=dd.alt;render()}
  else if(dd.outraf!==undefined){S.outra.f=+dd.outraf;S.alt='';render()}
  else if(dd.um){const [k,v]=dd.um.split('|');S.esc[k]=v;garantirOcup();limpaOcup();render()}
@@ -866,6 +875,7 @@ document.addEventListener('change',e=>{const el=e.target,ds=el.dataset;
  else if(ds.outranc!==undefined){S.outra.nc[+ds.outranc]=Math.max(0,Math.min(99,Math.floor(+el.value||0)));render()}
  else if(ds.rapnc){const v=Math.floor(+el.value||0);if(v)S.rap[NC_ID]=v;else delete S.rap[NC_ID];render()}
 });
+if(location.protocol!=='file:')fetch('api/catalogo').then(r=>r.ok?r.json():{}).then(j=>{IMG=j.imagens||{};if(Object.keys(IMG).length&&S.passo===4)render()}).catch(()=>{});
 window.__fichaTeste={estado:()=>S,definir:x=>{S=x},markdown,aleatTudo,aleat,pend,pendTodas,render,totalP,ptsOcup,ptsPessoal,gastoOcup,gastoPessoal,val,OCUP,achar,garantirOcup,limpaOcup,ocupIds,novo};
 render();
 }
