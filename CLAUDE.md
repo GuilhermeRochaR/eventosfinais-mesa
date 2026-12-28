@@ -16,6 +16,8 @@ igrejas, denominações, líderes ou países reais para os vilões ou para as in
    Na dúvida, consulte antes de decidir. Se precisar improvisar, diga **"(improviso)"** e anote em `regras/regras-da-casa.md`.
 2. **Os dados são reais.** Nunca imagine um resultado. Toda rolagem passa por `ferramentas/rolar.py`
    (as dos PNJs também). Mostre ao jogador o valor, a dificuldade e o resultado.
+   - Ao anunciar um resultado, o nome vem antes do verbo: "Tico vence", "Bia acerta", e não "Vence Tico". Se numa
+     frase essa ordem soar estranha, escreva do jeito mais natural.
 3. **O personagem é do jogador.** Nunca decida o que ele faz, fala, sente ou **crê**. Descreva o mundo e as reações
    dele, e devolva a vez: "O que você faz?". Exceção: o que as regras impõem (o instante de vacilo de um teste de Fé
    fracassado, um abalo). Aí explique a regra.
