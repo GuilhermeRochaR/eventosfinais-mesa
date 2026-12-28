@@ -19,6 +19,11 @@ A atualização automática está desligada nesta mesa (não há repositório no
 3. O Narrador faz a Sessão Zero: cidade, fase dos eventos finais, o que junta os personagens, tom e limites.
 4. Escreva o que o personagem faz. As caixinhas 🍀 (gastar Sorte) e 💪 (forçar o teste) já dizem ao Narrador o que fazer se
    um teste falhar.
+- **Botões de escolha**: quando o Narrador oferece opções (na Sessão Zero, por exemplo), elas viram botões; tocar é o
+  mesmo que escrever aquilo e enviar. Em **⚙ → Jogo → Sugerir 3 ações a cada vez**, cada jogador pode ligar três sugestões
+  de ação para o seu personagem no fim de cada narração (começa desligado). Dá sempre para escrever a sua.
+- **Fim da sessão**: depois do resumo, a mesa pergunta o que você achou e fecha sozinha em 5 minutos. O botão **Nada a
+  declarar, encerrar** fecha na hora; enquanto alguém escreve ou fala no 🎤, a contagem fica pausada (até 10 minutos parado).
 
 ## As regras em uma página
 
