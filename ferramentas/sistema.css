@@ -63,7 +63,7 @@
 .caracq .n { display: block; font-family: var(--titulo); font-size: 12.5px; color: var(--suave); letter-spacing: .08em; }
 .caracq b { display: block; font-size: 19px; color: var(--texto); line-height: 1.15; }
 .caracq small { font-family: var(--mono); font-size: 11px; color: var(--fraco); }
-.dica-frac { margin-top: 6px; font-size: 12.5px; color: var(--fraco); font-family: var(--mono); }
+.dica-frac { margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--suave); }
 .pericias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
 .pericia .pv3 { white-space: nowrap; }
 .pericia .pv3 b { color: var(--texto); font-weight: 600; }
